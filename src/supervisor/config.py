@@ -113,9 +113,9 @@ class SupervisorConfig:
 
     @classmethod
     def from_file(cls, path: str | Path) -> "SupervisorConfig":
-        path = Path(path)
+        config_path = Path(path)
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(config_path.resolve().read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
-            raise ConfigError(f"invalid JSON in config file {path}: {exc}") from exc
+            raise ConfigError(f"invalid JSON in config file {config_path}: {exc}") from exc
         return cls.from_dict(data)
